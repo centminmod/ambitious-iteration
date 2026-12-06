@@ -1,6 +1,6 @@
 ---
 name: ambitious-iteration
-description: Push past safe 10% patches toward bold, measured results. Use when the user sets an aggressive target (2x or 10x faster, 50%+ smaller or fewer, delete half the tests or code), wants a long autonomous loop toward a numeric goal, wants to explore a big change and then distill it into a clean PR, wants a first-principles rethink with a reality check, or wants agent failures turned into evals. Modes are verify-setup, goal, purge, explore-distill, rethink and eval-mine.
+description: Bold, measured results, not safe incremental patches. Use when the user sets an aggressive target (2x or 10x faster, 50%+ smaller, under 500 ms), wants half the low-value tests or dead code purged, a throwaway experiment distilled into a clean PR, a core library or design rethought from first principles, agent failures turned into evals, or test harnesses so the agent can verify its own work. Not for routine fixes, code review or tidying a diff.
 ---
 
 # Ambitious iteration
