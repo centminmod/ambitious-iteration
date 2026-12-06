@@ -1,0 +1,71 @@
+# ambitious-iteration
+
+An Agent Skill that pushes coding agents past safe, incremental patches toward bold, measured results, plus an installer that sets it up for Claude Code, Codex, OpenCode and Antigravity.
+
+The ideas come from Theo Browne's video [Your prompts should feel delusional](https://www.youtube.com/watch?v=DkNUoPbqdQ4).
+
+## The skill
+
+[`skills/ambitious-iteration/SKILL.md`](skills/ambitious-iteration/SKILL.md) gives the agent four rules: measure the real complaint before editing, don't stop at a small win, run a reality check before radical changes, and keep experiments off the mergeable branch. It also defines six modes:
+
+| Mode | Use it when |
+|---|---|
+| `verify-setup` | The agent can't yet check its own work without you |
+| `goal` | There is a numeric target: faster, smaller, fewer |
+| `purge` | A lot of low-signal tests or code should go |
+| `explore-distill` | The best result needs a messy experiment before a clean PR |
+| `rethink` | A foundational library, tool or design may be the real problem |
+| `eval-mine` | A recurring agent failure should become a repeatable eval |
+
+Agents load the skill on their own when you describe a bold goal. To call it explicitly, name a mode in the request ("goal mode, cut the payload 80%") with:
+
+| Harness | Trigger |
+|---|---|
+| Claude Code | `/ambitious-iteration` |
+| Codex | `$ambitious-iteration`, or pick it from `/skills` |
+| OpenCode | `@ambitious-iteration` |
+| Antigravity | `/ambitious-iteration` (in a running `agy` session, run `/skills reload` after installing) |
+
+## Install
+
+```bash
+git clone https://github.com/centminmod/ambitious-iteration.git
+cd ambitious-iteration
+./install.sh
+```
+
+That is a global install for your user. For a single project, run the installer from inside that project's repo and commit what it adds:
+
+```bash
+cd ~/code/my-project
+~/path/to/ambitious-iteration/install.sh --local
+```
+
+Re-run either command to update the skill. Other options: `--uninstall`, `--dry-run`, `--help`.
+
+| | Global | `--local` |
+|---|---|---|
+| Skill copy | `~/.agents/skills/ambitious-iteration/` | `<repo root>/.agents/skills/ambitious-iteration/` |
+| Codex, OpenCode | Read the copy natively | Read the copy natively |
+| Claude Code | Link in `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills/`), if Claude Code is found | Relative link `.claude/skills/ambitious-iteration` |
+| Antigravity | The `agy` CLI reads the copy natively. A link in `~/.gemini/config/skills/` covers the App and IDE | Reads the copy natively |
+
+Notes:
+
+- The installer never replaces a real folder where it wants a link, or a different skill at the copy's location. It warns and leaves them alone.
+- Install in one scope only. If both exist, Claude Code runs the global copy and Codex lists both.
+- Keep `.agents/skills/ambitious-iteration` a real folder. The Antigravity CLI skips symlinked skill folders in a workspace (seen on `agy` 1.5.25), though it follows the link in `~/.gemini/config/skills/`.
+- `--local` outside a Git repo installs into the current folder, and Codex and Antigravity then see it only when started in that folder.
+- The installer needs a clone of this repo; it copies the skill from `skills/ambitious-iteration/`.
+
+## Test
+
+```bash
+bash tests/test-install.sh
+```
+
+```bash
+/bin/bash tests/test-install.sh
+```
+
+The tests run the installer against a throwaway home folder and Git repo. The second command checks bash 3.2, the version macOS ships. Discovery was also checked by hand with Claude Code 2.1.337, Codex 0.174.0 and `agy` 1.5.25. OpenCode 2.4.3 is covered by its docs and source but was not checked at runtime.

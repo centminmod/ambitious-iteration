@@ -9,33 +9,23 @@
 - Name: ambitious-iteration
 - Description: Builds the `ambitious-iteration` Agent Skill (from ideas in a YouTube video and a Gemini session) and an installer that sets it up for Claude Code, Codex, OpenCode, and Antigravity
 - Source notes: `private/gemini-session-notes.md` (gitignored, local only; never cite the temporary share URL in tracked files)
-<!-- Fill in once chosen: Stack [e.g., Next.js 15, Tailwind, Prisma]; Entry [e.g., src/app/page.tsx] -->
+- Stack: Bash (installer, tests) and Markdown (skill). Entry: `install.sh`
 
 ## Build, Test & Verify
 
-<!-- The #1 way to improve Claude's output: give it verification commands.
-- Install: `bun install`
-- Dev: `bun dev`
-- Build: `bun run build`
-- Test: `bun test`
-- Lint: `bun run lint`
-- Type check: `bunx tsc --noEmit`
--->
+- Lint: `shellcheck install.sh tests/test-install.sh`
+- Test: `bash tests/test-install.sh` and `/bin/bash tests/test-install.sh` (bash 3.2). The tests use a throwaway `HOME` and Git repo and never touch real harness folders.
 
 ## Code Style
 
-<!-- Only what differs from defaults:
-- 2-space indentation
-- ES modules, named exports
--->
+- Bash with `set -euo pipefail`, tab indents, compatible with bash 3.2 (no associative arrays, `mapfile` or `readlink -f`).
+- Never end a function or script with `cond && cmd`: under `set -e` it fails when `cond` is false.
 
 ## Architecture
 
-<!-- Key directories:
-- src/api/ — route handlers
-- src/lib/ — shared utilities
-- src/components/ — UI components
--->
+- `skills/ambitious-iteration/SKILL.md` is the single source of the skill. It sits outside `.agents/skills` and `.claude/skills`, so harnesses started in this repo don't load it as a project skill.
+- `install.sh` copies that folder to `~/.agents/skills/` (global) or `<repo>/.agents/skills/` (`--local`), then links it for Claude Code and, for global installs, the Antigravity App and IDE. Path decisions and their evidence: history entries 002–004.
+- Workspace `.agents/skills/<skill>` must be a real folder: the Antigravity CLI skips symlinked skill folders there.
 
 ## Tools
 
