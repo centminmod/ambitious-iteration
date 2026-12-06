@@ -1,0 +1,27 @@
+# Development History: ambitious-iteration
+
+> Index of development entries for this project. Each entry is a separate file in `history/`. This file is the lightweight reference -- read individual entries on demand for full details.
+
+## How This Works
+
+- This file is an **index only** -- one line per entry with a link to the full entry file
+- Full entry content lives in `history/YYYY-MM-DD_NNN_category_slug.md`
+- The counter at `history/.counter` tracks the next sequence number
+- Claude should update this index whenever a new entry is created
+
+---
+
+## Phase 0: Planning
+
+| # | Date | Category | Summary | File |
+|---|------|----------|---------|------|
+| 001 | 2026-12-06 | configuration | Set up CLAUDE.md, core rules, development history, and private source notes | [history/2026-12-06_001_configuration_claude-code-setup.md](history/2026-12-06_001_configuration_claude-code-setup.md) |
+| 002 | 2026-12-06 | discovery | Verified skill discovery paths for Claude Code, Codex, OpenCode, Antigravity | [history/2026-12-06_002_discovery_harness-skill-paths.md](history/2026-12-06_002_discovery_harness-skill-paths.md) |
+| 003 | 2026-12-06 | discovery | Consult panel corrected skill paths: agy reads ~/.agents/skills, Codex dedupes links, precedence rules | [history/2026-12-06_003_discovery_panel-verified-skill-paths.md](history/2026-12-06_003_discovery_panel-verified-skill-paths.md) |
+
+---
+
+## Phase 1: Implementation
+
+| # | Date | Category | Summary | File |
+|---|------|----------|---------|------|

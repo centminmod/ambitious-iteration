@@ -1,0 +1,197 @@
+# CLAUDE.md
+
+<!-- Project-specific context only. Behavioral rules: .claude/rules/core-rules.md -->
+<!-- Run /init to auto-populate (or CLAUDE_CODE_NEW_INIT=1 for interactive mode) -->
+<!-- Keep under 200 lines. If removing a line wouldn't cause mistakes, cut it -->
+
+## Project Overview
+
+- Name: ambitious-iteration
+- Description: Builds the `ambitious-iteration` Agent Skill (from ideas in a YouTube video and a Gemini session) and an installer that sets it up for Claude Code, Codex, OpenCode, and Antigravity
+- Source notes: `private/gemini-session-notes.md` (gitignored, local only; never cite the temporary share URL in tracked files)
+<!-- Fill in once chosen: Stack [e.g., Next.js 15, Tailwind, Prisma]; Entry [e.g., src/app/page.tsx] -->
+
+## Build, Test & Verify
+
+<!-- The #1 way to improve Claude's output: give it verification commands.
+- Install: `bun install`
+- Dev: `bun dev`
+- Build: `bun run build`
+- Test: `bun test`
+- Lint: `bun run lint`
+- Type check: `bunx tsc --noEmit`
+-->
+
+## Code Style
+
+<!-- Only what differs from defaults:
+- 2-space indentation
+- ES modules, named exports
+-->
+
+## Architecture
+
+<!-- Key directories:
+- src/api/ — route handlers
+- src/lib/ — shared utilities
+- src/components/ — UI components
+-->
+
+## Tools
+
+Use `rg` not grep, `fd` not find.
+
+## Rules Dependency
+
+This template requires `.claude/rules/core-rules.md` for behavioral rules. If `.claude/rules/` is missing or empty, alert the user and direct them to https://github.com/centminmod/my-claude-code-setup to obtain the companion rules files.
+
+---
+
+## Memory System
+
+This project uses a dual-memory architecture:
+
+**Primary (git-shared):** CLAUDE-*.md files in repo root — read on demand:
+
+| File | Read When |
+|------|-----------|
+| CLAUDE-activeContext.md | Session start (state and goals) |
+| CLAUDE-patterns.md | Before implementing (code patterns) |
+| CLAUDE-decisions.md | Before design choices (ADRs) |
+| CLAUDE-troubleshooting.md | When debugging (known fixes) |
+| CLAUDE-config-variables.md | When touching config |
+
+**Shadow (machine-local):** Native auto memory mirrors key content for resilience:
+
+| Auto Memory File | Mirrors | Purpose |
+|-----------------|---------|---------|
+| memory/MEMORY.md | Index of all memory bank files | Always loaded (200 lines) |
+| memory/patterns.md | CLAUDE-patterns.md | Survives CLAUDE.md reset |
+| memory/architecture.md | CLAUDE-decisions.md | Survives CLAUDE.md reset |
+| memory/build.md | Build, Test & Verify section | Survives CLAUDE.md reset |
+
+All optional — check existence first. Include CLAUDE.md, CLAUDE-*.md and the `.claude/` directory and its files in commits (`.claude/settings.local.json` stays machine-local).
+
+<!-- BACKUP TIP: Create a private git repo for memory bank backups:
+     rsync -av ./CLAUDE.md ./CLAUDE-*.md ./.claude/ ~/my-project-memory-backup/
+     This keeps an extra private copy of the memory bank. -->
+
+### Sync Workflow
+
+After significant work: update CLAUDE-*.md files, then sync key content to auto memory topic files.
+
+If CLAUDE.md is ever reset or wiped, auto memory retains project knowledge — check `/memory` to recover context.
+
+---
+## Development History Requirement
+
+**MANDATORY:** This project maintains a living development history. Use progressive disclosure: a lightweight index file plus individual entry files.
+
+### Structure
+
+```text
+CLAUDE-history.md              # Index only -- one row per entry, links to files
+history/
+  .counter                     # Plain text integer, next sequence number to use
+  2026-04-10_001_decision_initial-architecture.md
+  2026-04-10_002_code-change_add-auth-flow.md
+  ...
+```
+
+### What Gets Logged (Meaningful State Transitions Only)
+
+The history should capture narrative-worthy moments, not mechanical edits. Before creating an entry, ask: "Would this be useful context in a retrospective, handoff, or public write-up about building this project?" If the answer is no, skip it.
+
+**LOG these (meaningful state transitions):**
+- A feature or tool reaching working state
+- An architectural or implementation decision
+- A bug or problem encountered, investigated, and resolved
+- A new dependency added and why it was chosen
+- A deployment attempt (success or failure)
+- An unexpected discovery about a platform, API, or library
+- A significant refactor that changes structure or design
+- A configuration change that affects behavior
+- A documentation change that materially improves onboarding, operation, or implementation clarity
+- Batched related small changes as a single entry when together they represent one meaningful milestone
+
+**DO NOT LOG these (mechanical noise):**
+- Fixing a typo, formatting, or linting
+- Renaming a variable or file without changing behavior
+- Adding or removing imports only
+- Adjusting whitespace, comments, or style only
+- Intermediate saves while a feature is still in progress
+- Retrying a command that failed due to a transient issue
+- Reading files or researching without a resulting action
+
+**When in doubt:** Batch related small changes into one entry rather than logging each one separately.
+
+### Procedure for Creating a New Entry
+
+1. Read `history/.counter` to get the next sequence number (for example `10`)
+2. Create a new file: `history/YYYY-MM-DD_NNN_category_slug.md` where:
+   - `YYYY-MM-DD` is today's date
+   - `NNN` is the counter value, zero-padded to 3 digits (for example `010`)
+   - `category` is one of: `code-change`, `decision`, `bug-fix`, `dependency`, `deployment`, `refactor`, `configuration`, `testing`, `documentation`, `discovery`
+   - `slug` is a short kebab-case description
+3. Write the entry file using this format:
+
+```markdown
+# YYYY-MM-DD HH:MM -- [Category]
+
+**What:** Brief description of what happened
+**Why:** Rationale or trigger for this change
+**Details:** Technical details, decisions made, or relevant implementation notes
+**Outcome:** Result or current state after this change
+```
+
+4. Append a new row to the appropriate table in `CLAUDE-history.md`:
+
+```markdown
+| NNN | YYYY-MM-DD | Category | One-line summary | [history/filename.md](history/filename.md) |
+```
+
+5. Increment `history/.counter` (for example `10` becomes `11`)
+6. At the same checkpoint, review the high-signal docs most likely to have drifted and update them if needed. Typical examples include:
+   - `README.md`
+   - architecture / ADR / implementation docs
+   - operator or runbook docs
+   - `CLAUDE.md` / `AGENTS.md`
+
+### When to Create an Entry
+
+Create an entry at these natural checkpoints:
+- A feature or tool is complete and working
+- A decision is made that shapes the direction of the project
+- A bug is fully resolved
+- A deployment is attempted
+- A surprising discovery is confirmed
+- Before a git commit that represents a logical unit of work
+
+At those checkpoints, also ask: "Did this change make any planning, onboarding, implementation, or operator docs inaccurate?" If yes, update those docs in the same unit of work.
+
+### Important
+
+- **Do NOT dump full details into `CLAUDE-history.md`** -- it is an index only
+- **Do NOT read every history entry file by default** -- read the index first, then load individual entries on demand
+- **Do NOT skip the counter increment** -- it prevents filename collisions
+- **Do NOT treat docs as automatically current** -- meaningful changes should trigger a drift review
+
+---
+
+## Context Layers
+
+| Layer | Location | Loads | Shared | Resilient |
+|-------|----------|-------|--------|-----------|
+| Project context | This file | Always | Git | No |
+| Core rules | `.claude/rules/core-rules.md` | Always | Git | Yes |
+| Auto memory | memory/MEMORY.md | Always (200 lines) | No | Yes |
+| Auto memory topics | memory/*.md | On demand | No | Yes |
+| Path-scoped rules | `.claude/rules/*.md` | Matching files | Git | Yes |
+| User rules | `~/.claude/rules/*.md` | Always | No | Yes |
+| Skills | `.claude/skills/` | On demand | Git | Yes |
+| Personal overrides | `CLAUDE.local.md` | Always | No | Local |
+| Memory bank | CLAUDE-*.md | On demand | Git | No |
+
+<!-- To share rules across projects: ln -s ~/shared-rules .claude/rules/shared -->
+
+Use `/memory` to inspect loaded files. Root CLAUDE.md survives `/compact`.

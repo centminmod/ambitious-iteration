@@ -1,0 +1,5 @@
+# Local-only notes (never committed)
+private/
+
+# Scratch output (consult-panel reports, ledger, debug logs)
+tmp/
