@@ -25,3 +25,4 @@
 
 | # | Date | Category | Summary | File |
 |---|------|----------|---------|------|
+| 004 | 2026-12-06 | code-change | Built the skill, installer, tests and README; found agy skips symlinked workspace skill folders | [history/2026-12-06_004_code-change_skill-and-installer.md](history/2026-12-06_004_code-change_skill-and-installer.md) |
