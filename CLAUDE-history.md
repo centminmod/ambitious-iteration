@@ -27,3 +27,15 @@
 |---|------|----------|---------|------|
 | 004 | 2026-12-06 | code-change | Built the skill, installer, tests and README; found agy skips symlinked workspace skill folders | [history/2026-12-06_004_code-change_skill-and-installer.md](history/2026-12-06_004_code-change_skill-and-installer.md) |
 | 005 | 2026-12-07 | code-change | Rewrote the skill description for plain-language triggers per mode and a "Not for" clause (449 chars) | [history/2026-12-07_005_code-change_skill-description-triggers.md](history/2026-12-07_005_code-change_skill-description-triggers.md) |
+
+---
+
+## Phase 2: Skill Upgrade
+
+| # | Date | Category | Summary | File |
+|---|------|----------|---------|------|
+| 006 | 2026-12-08 | discovery | Consult panel planned the skill upgrade; found native `/goal` in all four harnesses, `claude plugin eval`, and recoverable trigger prompts | [history/2026-12-08_006_discovery_panel-upgrade-plan.md](history/2026-12-08_006_discovery_panel-upgrade-plan.md) |
+| 007 | 2026-12-08 | testing | Phase 0: eval suite with gaming-proof graders; baseline on Opus 5.5 and Sonnet 5.5 (skill adds process on Opus, outcome only where it loads on Sonnet) | [history/2026-12-08_007_testing_phase0-eval-baseline.md](history/2026-12-08_007_testing_phase0-eval-baseline.md) |
+| 008 | 2026-12-09 | code-change | Phase 1: SKILL.md edits (correctness guard, outcome states, risk gate, planted-bug checks, run counts); Sonnet purge 2/5 → 5/5, no regressions; grading sandboxed | [history/2026-12-09_008_code-change_phase1-skill-edits.md](history/2026-12-09_008_code-change_phase1-skill-edits.md) |
+| 009 | 2026-12-09 | decision | Phases 2–3 skipped for lack of evidence; Sonnet 5.5 triggers 16/27 vs Opus 22/27, so the next gap is the description | [history/2026-12-09_009_decision_phase2-3-evidence-gate.md](history/2026-12-09_009_decision_phase2-3-evidence-gate.md) |
+| 010 | 2026-12-09 | decision | Description rework rejected: 8 candidates overfit or tied on held-out prompts; trigger suite now runs in an app repo with two held-out sets (Opus 84%, Sonnet 43%) | [history/2026-12-09_010_decision_description-rework-rejected.md](history/2026-12-09_010_decision_description-rework-rejected.md) |

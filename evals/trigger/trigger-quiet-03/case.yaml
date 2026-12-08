@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: trigger-quiet-03
+description: "Should stay quiet (loop)"
+tags: [trigger, should-not-fire]
+runs: 3
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Run the tests every 10 minutes and tell me if they break.
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-stayed-quiet
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'
+    min: 0
+    max: 0
+    arm: both

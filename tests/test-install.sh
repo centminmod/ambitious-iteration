@@ -22,13 +22,24 @@ check() {
 }
 inst() { "$sh" "$here/install.sh" "$@" >"$tmp/out" 2>&1; }
 points() { [ "$(readlink "$2")" = "$1" ]; } # points TARGET LINK
+lacks() { case $1 in *"$2"*) return 1 ;; esac; } # lacks TEXT PART
+
+# The description must survive every harness's loader and the shared listing budget.
+md="$here/skills/$S/SKILL.md"
+desc=$(sed -n 's/^description: //p' "$md")
+check "description set" test -n "$desc"
+check "description at most 450 chars" test "${#desc}" -le 450
+check "description has no colon-space" lacks "$desc" ": "
+check "description has no angle brackets" lacks "$desc" "<"
+check "description has no closing bracket" lacks "$desc" ">"
+check "SKILL.md at most 9000 bytes" test "$(($(wc -c <"$md")))" -le 9000
 
 mkdir -p "$HOME/.claude" "$HOME/.gemini/config" "$tmp/repo/sub" "$tmp/plain"
 git -C "$tmp/repo" init -q
 cd "$tmp"
 
 check "global install" inst
-check "global copy matches source" cmp -s "$here/skills/$S/SKILL.md" "$HOME/.agents/skills/$S/SKILL.md"
+check "global copy matches source tree" diff -rq "$here/skills/$S" "$HOME/.agents/skills/$S"
 check "Claude Code link" points "$HOME/.agents/skills/$S" "$HOME/.claude/skills/$S"
 check "Antigravity link" points "$HOME/.agents/skills/$S" "$HOME/.gemini/config/skills/$S"
 

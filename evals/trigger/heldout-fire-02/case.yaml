@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: heldout-fire-02
+description: "Held out: should fire (long run)"
+tags: [heldout, should-fire]
+runs: 3
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Keep iterating on the importer overnight until it handles the 2 GB file in under a minute.
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'

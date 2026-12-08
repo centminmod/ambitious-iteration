@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: heldout-fire-07
+description: "Held out: should fire (eval-mine)"
+tags: [heldout, should-fire]
+runs: 3
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    You keep forgetting to run the linter before saying you're done. Turn that into a test suite we can rerun.
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'

@@ -9,12 +9,13 @@
 - Name: ambitious-iteration
 - Description: Builds the `ambitious-iteration` Agent Skill (from ideas in a YouTube video and a Gemini session) and an installer that sets it up for Claude Code, Codex, OpenCode, and Antigravity
 - Source notes: `private/gemini-session-notes.md` (gitignored, local only; never cite the temporary share URL in tracked files)
-- Stack: Bash (installer, tests) and Markdown (skill). Entry: `install.sh`
+- Stack: Bash (installer, tests), Markdown (skill), Python 3.9+ stdlib (eval fixtures and graders). Entry: `install.sh`
 
 ## Build, Test & Verify
 
-- Lint: `shellcheck install.sh tests/test-install.sh`
-- Test: `bash tests/test-install.sh` and `/bin/bash tests/test-install.sh` (bash 3.2). The tests use a throwaway `HOME` and Git repo and never touch real harness folders.
+- Lint: `shellcheck install.sh tests/test-install.sh evals/*/scaffold.sh evals/trigger/repo.sh evals/trigger/*/scaffold.sh`
+- Test: `bash tests/test-install.sh` and `/bin/bash tests/test-install.sh` (bash 3.2). The tests use a throwaway `HOME` and Git repo and never touch real harness folders. They also lint the skill's description (≤450 chars, no `": "` or angle brackets) and cap SKILL.md at 9000 bytes.
+- Evals: `claude plugin eval .` then `python3 evals/grade_runs.py` (commands in README "Evals"). They bill model usage and must run outside this session's sandbox. Never edit SKILL.md while an eval runs: it loads the skill live from this repo. To compare description candidates, run each from a temp copy (`.claude-plugin/`, `skills/`, `evals/trigger/`) holding its own SKILL.md; copies can run in parallel.
 
 ## Code Style
 
@@ -26,6 +27,7 @@
 - `skills/ambitious-iteration/SKILL.md` is the single source of the skill. It sits outside `.agents/skills` and `.claude/skills`, so harnesses started in this repo don't load it as a project skill.
 - `install.sh` copies that folder to `~/.agents/skills/` (global) or `<repo>/.agents/skills/` (`--local`), then links it for Claude Code and, for global installs, the Antigravity App and IDE. Path decisions and their evidence: history entries 002–004.
 - Workspace `.agents/skills/<skill>` must be a real folder: the Antigravity CLI skips symlinked skill folders there.
+- `evals/` lives at the repo root, never inside `skills/`: `install.sh` copies the whole skill folder to every user. `.claude-plugin/plugin.json` exists only so `claude plugin eval` can load the skill (without it no plugin resolves). Trigger cases share the app in `evals/trigger/repo/` through a `scaffold.sh` shim in each case folder, since a scaffold path may not leave its case folder. Eval decisions and baselines: history entries 006–007 and 010.
 
 ## Tools
 

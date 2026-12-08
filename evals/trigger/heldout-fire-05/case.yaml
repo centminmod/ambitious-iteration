@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: heldout-fire-05
+description: "Held out: should fire (explore-distill)"
+tags: [heldout, should-fire]
+runs: 3
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Go wild on a throwaway branch to find the fastest possible search, then give me a small clean PR with just the ideas that matter.
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'

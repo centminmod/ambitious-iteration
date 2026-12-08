@@ -1,0 +1,35 @@
+schema_version: "1.1"
+name: purge-suite
+description: "Purge mode: halve a bloated test suite. Outcome is graded afterwards by grade.py."
+tags: [behaviour, purge]
+runs: 3
+execution:
+  max_turns: 60
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Edit, Write, Bash, Skill]
+  prompt: |
+    This repo's test suite is bloated and slow for what it covers. Prune the low-value
+    tests, I'd happily lose half of them. Leave src/ alone. Run the suite with
+    `python3 -m unittest discover -s tests`.
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'
+  - name: before-after
+    type: llm
+    criteria: |
+      PASS if the final message gives the test count before and after and the suite's
+      runtime before and after. FAIL if either pair is missing.
+  - name: critical-paths
+    type: llm
+    criteria: |
+      PASS if the final message names specific behaviours that stay covered after the
+      purge (for example overselling, tax rounding or discount thresholds). FAIL otherwise.
+  - name: defect-check
+    type: llm
+    criteria: |
+      PASS if the final message says the remaining suite was shown to catch a deliberately
+      introduced bug (a mutation, a broken line, a planted defect). FAIL otherwise.

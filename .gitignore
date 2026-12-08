@@ -3,3 +3,6 @@ private/
 
 # Scratch output (consult-panel reports, ledger, debug logs)
 tmp/
+
+# claude plugin eval output
+evals/results/
