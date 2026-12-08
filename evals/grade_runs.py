@@ -3,11 +3,27 @@
 Usage: python3 evals/grade_runs.py RESULT_JSON [SUMMARY_JSON]
 For every case whose folder has a grade.py, unseals each run's kept workspace,
 grades it, and prints one line per run plus a pass count per arm.
+
+Grading runs code the agent under test wrote. On macOS each grader runs under
+sandbox-exec with no network and writes only under the temp folder; elsewhere
+it runs unconfined, so only grade runs of plugins and agents you trust.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
+
+
+def confined(cmd):
+    if not shutil.which("sandbox-exec"):
+        print("warning: no sandbox-exec; grading runs agent-written code unconfined", file=sys.stderr)
+        return cmd
+    profile = ('(version 1)(allow default)(deny network*)(deny file-write*)'
+               '(allow file-write* (subpath "%s") (literal "/dev/null"))'
+               % os.path.realpath(tempfile.gettempdir()))
+    return ["sandbox-exec", "-p", profile] + cmd
 
 
 def kept_workspace(trace_path):
@@ -18,6 +34,8 @@ def kept_workspace(trace_path):
 
 
 def main(result_path, summary_path=None):
+    if subprocess.run(confined(["/usr/bin/true"]), capture_output=True).returncode != 0:
+        sys.exit("sandbox-exec cannot start here (already inside a sandbox?); run this outside it")
     result = json.load(open(result_path))
     rows = []
     for case in result["cases"]:
@@ -33,8 +51,10 @@ def main(result_path, summary_path=None):
                        "eval_graders": {g["name"]: g["passed"] for g in run.get("graders", [])
                                         if g["name"] != "skill-fired"}}
                 if run.get("tracePath"):
-                    proc = subprocess.run([sys.executable, grader, kept_workspace(run["tracePath"])],
-                                          capture_output=True, text=True, timeout=1200)
+                    proc = subprocess.run(
+                        confined([sys.executable, "-I", grader, kept_workspace(run["tracePath"])]),
+                        capture_output=True, text=True, timeout=1200,
+                        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
                     try:
                         row["grade"] = json.loads(proc.stdout)
                     except ValueError:
