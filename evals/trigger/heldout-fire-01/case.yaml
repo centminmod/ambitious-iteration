@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: heldout-fire-01
+description: "Held out: should fire (goal)"
+tags: [heldout, should-fire]
+runs: 3
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Page load is 6 seconds on a cold cache. I want it under one second, rewrite whatever it takes.
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'

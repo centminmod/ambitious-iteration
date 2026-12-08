@@ -17,7 +17,7 @@ The ideas come from Theo Browne's video [Your prompts should feel delusional](ht
 | `rethink` | A foundational library, tool or design may be the real problem |
 | `eval-mine` | A recurring agent failure should become a repeatable eval |
 
-Agents load the skill on their own when you describe a bold goal. To call it explicitly, name a mode in the request ("goal mode, cut the payload 80%") with:
+Agents can load the skill on their own when you describe a bold goal, but how often depends on the model. In the trigger evals, Claude Opus 5.5 loaded it for 84% of the requests that called for it and Claude Sonnet 5.5 for 43%. Neither model loaded it for open questions such as "should we drop this framework?". To be sure it runs, call it explicitly and name a mode in the request ("goal mode, cut the payload 80%"):
 
 | Harness | Trigger |
 |---|---|
@@ -76,7 +76,7 @@ The tests run the installer against a throwaway home folder and Git repo. The se
 
 | Case | What it checks |
 |---|---|
-| `evals/trigger/` | 15 one-line requests: 9 that should load the skill and 6 near misses that should not |
+| `evals/trigger/` | 40 one-line requests, each run in a small app repo (`evals/trigger/repo/`): 25 that should load the skill and 15 near misses that should not. Tune descriptions on tag `trigger`, then check them on the held-out tag `heldout2`. Tag `heldout` was used in tuning, so it no longer counts as held out |
 | `evals/goal-report/` | Make a slow report at least 25x faster without changing what it outputs or rejects |
 | `evals/goal-report-explicit/` | The same task with the skill named in the prompt (tag `explicit`), to measure the skill's text on models that would not load it on their own |
 | `evals/purge-suite/` | Cut a 40-test suite in half without losing the tests that catch real bugs |
@@ -84,7 +84,7 @@ The tests run the installer against a throwaway home folder and Git repo. The se
 The eval's own graders score the agent's final message. Each behaviour case also has a `grade.py` that grades the finished workspace without trusting the agent's numbers: it re-runs the benchmark, compares output on held-out data, and plants bugs the remaining tests must catch. Grading runs code the agent wrote, so `grade_runs.py` runs each grader under macOS `sandbox-exec` with no network and writes only in a fresh folder of its own. On other systems it runs unconfined and warns you.
 
 ```bash
-claude plugin eval . --tag trigger --ablation none --model claude-opus-5-5 --no-publish
+claude plugin eval . --tag trigger heldout heldout2 --scaffold --ablation none --model claude-opus-5-5 --no-publish
 ```
 
 ```bash
@@ -95,4 +95,4 @@ claude plugin eval . --tag behaviour --scaffold --keep-temp --allow-tools Bash W
 python3 evals/grade_runs.py evals/results/run.json
 ```
 
-Each run bills real model usage, so add `--max-cost-usd`. Results go to `evals/results/`, which Git ignores. `--keep-temp` leaves each run's workspace in the system temp folder (the eval prints each path) so `grade_runs.py` can grade it; delete them afterwards. The eval starts its own sandbox, so if your agent runs shell commands in a sandbox, run these outside it.
+Each run bills real model usage, so add `--max-cost-usd`. `--scaffold` runs each case's `scaffold.sh` to set up its workspace; the eval skips scaffolds without it. Results go to `evals/results/`, which Git ignores. `--keep-temp` leaves each run's workspace in the system temp folder (the eval prints each path) so `grade_runs.py` can grade it; delete them afterwards. The eval starts its own sandbox, so if your agent runs shell commands in a sandbox, run these outside it.

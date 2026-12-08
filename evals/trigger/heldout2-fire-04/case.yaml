@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: heldout2-fire-04
+description: "Held out, second set: should fire (verify-setup)"
+tags: [heldout2, should-fire]
+runs: 3
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Before you change anything else, give yourself a way to run the API against realistic data locally so you don't need me to test it.
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: heldout2-fire-07
+description: "Held out, second set: should fire (eval-mine)"
+tags: [heldout2, should-fire]
+runs: 3
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Look through the agent logs for times it claimed tests passed when they didn't, and make a check that catches that.
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'

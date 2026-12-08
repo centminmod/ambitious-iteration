@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: heldout2-fire-06
+description: "Held out, second set: should fire (rethink)"
+tags: [heldout2, should-fire]
+runs: 3
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Every feature takes twice as long because of our state management. What would this app look like without it?
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ambitious-iteration"'
