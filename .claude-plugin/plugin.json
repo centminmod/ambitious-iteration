@@ -1,0 +1,4 @@
+{
+	"name": "ambitious-iteration",
+	"description": "Packages the ambitious-iteration skill so claude plugin eval can load it from this repo"
+}

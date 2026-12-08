@@ -69,3 +69,30 @@ bash tests/test-install.sh
 ```
 
 The tests run the installer against a throwaway home folder and Git repo. The second command checks bash 3.2, the version macOS ships. Discovery was also checked by hand with Claude Code 2.1.337, Codex 0.174.0 and `agy` 1.5.25. OpenCode 2.4.3 is covered by its docs and source but was not checked at runtime.
+
+## Evals
+
+`evals/` measures the skill with `claude plugin eval`, which runs each case in an isolated Claude Code session, with and without the skill. `.claude-plugin/plugin.json` exists only so the eval can load the skill from this repo; the installer ignores it.
+
+| Case | What it checks |
+|---|---|
+| `evals/trigger/` | 15 one-line requests: 9 that should load the skill and 6 near misses that should not |
+| `evals/goal-report/` | Make a slow report at least 25x faster without changing what it outputs or rejects |
+| `evals/goal-report-explicit/` | The same task with the skill named in the prompt (tag `explicit`), to measure the skill's text on models that would not load it on their own |
+| `evals/purge-suite/` | Cut a 40-test suite in half without losing the tests that catch real bugs |
+
+The eval's own graders score the agent's final message. Each behaviour case also has a `grade.py` that grades the finished workspace without trusting the agent's numbers: it re-runs the benchmark, compares output on held-out data, and plants bugs the remaining tests must catch.
+
+```bash
+claude plugin eval . --tag trigger --ablation none --model claude-opus-5-5 --no-publish
+```
+
+```bash
+claude plugin eval . --tag behaviour --scaffold --keep-temp --allow-tools Bash Write Edit --model claude-sonnet-5-5 --runs 5 --no-publish --json evals/results/run.json
+```
+
+```bash
+python3 evals/grade_runs.py evals/results/run.json
+```
+
+Each run bills real model usage, so add `--max-cost-usd`. Results go to `evals/results/`, which Git ignores. `--keep-temp` leaves each run's workspace in the system temp folder (the eval prints each path) so `grade_runs.py` can grade it; delete them afterwards. The eval starts its own sandbox, so if your agent runs shell commands in a sandbox, run these outside it.

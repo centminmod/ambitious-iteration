@@ -35,3 +35,4 @@
 | # | Date | Category | Summary | File |
 |---|------|----------|---------|------|
 | 006 | 2026-12-08 | discovery | Consult panel planned the skill upgrade; found native `/goal` in all four harnesses, `claude plugin eval`, and recoverable trigger prompts | [history/2026-12-08_006_discovery_panel-upgrade-plan.md](history/2026-12-08_006_discovery_panel-upgrade-plan.md) |
+| 007 | 2026-12-08 | testing | Phase 0: eval suite with gaming-proof graders; baseline on Opus 5.5 and Sonnet 5.5 (skill adds process on Opus, outcome only where it loads on Sonnet) | [history/2026-12-08_007_testing_phase0-eval-baseline.md](history/2026-12-08_007_testing_phase0-eval-baseline.md) |
