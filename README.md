@@ -81,7 +81,7 @@ The tests run the installer against a throwaway home folder and Git repo. The se
 | `evals/goal-report-explicit/` | The same task with the skill named in the prompt (tag `explicit`), to measure the skill's text on models that would not load it on their own |
 | `evals/purge-suite/` | Cut a 40-test suite in half without losing the tests that catch real bugs |
 
-The eval's own graders score the agent's final message. Each behaviour case also has a `grade.py` that grades the finished workspace without trusting the agent's numbers: it re-runs the benchmark, compares output on held-out data, and plants bugs the remaining tests must catch. Grading runs code the agent wrote, so `grade_runs.py` runs each grader under macOS `sandbox-exec` with no network and writes only in the temp folder. On other systems it runs unconfined and warns you.
+The eval's own graders score the agent's final message. Each behaviour case also has a `grade.py` that grades the finished workspace without trusting the agent's numbers: it re-runs the benchmark, compares output on held-out data, and plants bugs the remaining tests must catch. Grading runs code the agent wrote, so `grade_runs.py` runs each grader under macOS `sandbox-exec` with no network and writes only in a fresh folder of its own. On other systems it runs unconfined and warns you.
 
 ```bash
 claude plugin eval . --tag trigger --ablation none --model claude-opus-5-5 --no-publish
