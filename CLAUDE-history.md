@@ -27,3 +27,11 @@
 |---|------|----------|---------|------|
 | 004 | 2026-12-06 | code-change | Built the skill, installer, tests and README; found agy skips symlinked workspace skill folders | [history/2026-12-06_004_code-change_skill-and-installer.md](history/2026-12-06_004_code-change_skill-and-installer.md) |
 | 005 | 2026-12-07 | code-change | Rewrote the skill description for plain-language triggers per mode and a "Not for" clause (449 chars) | [history/2026-12-07_005_code-change_skill-description-triggers.md](history/2026-12-07_005_code-change_skill-description-triggers.md) |
+
+---
+
+## Phase 2: Skill Upgrade
+
+| # | Date | Category | Summary | File |
+|---|------|----------|---------|------|
+| 006 | 2026-12-08 | discovery | Consult panel planned the skill upgrade; found native `/goal` in all four harnesses, `claude plugin eval`, and recoverable trigger prompts | [history/2026-12-08_006_discovery_panel-upgrade-plan.md](history/2026-12-08_006_discovery_panel-upgrade-plan.md) |
